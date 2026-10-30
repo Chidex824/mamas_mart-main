@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from .api import get_dashboard_data, get_stock_report, get_top_selling_products
-from products.models import Product
+from inventory.models import Inventory
 
 @login_required
 def index(request):
@@ -11,10 +11,10 @@ def index(request):
         return JsonResponse(get_dashboard_data())
     
     dashboard_data = get_dashboard_data()
-    products = Product.objects.select_related('category').order_by('-created_at')[:10]
+    inventories = Inventory.objects.select_related('category').order_by('-updated_at')[:10]
     return render(request, 'main/index.html', {
         'dashboard_data': dashboard_data,
-        'products': products,
+        'inventories': inventories,
     })
 
 @login_required

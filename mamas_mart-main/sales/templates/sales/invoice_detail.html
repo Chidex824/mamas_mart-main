@@ -1,0 +1,98 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Invoice #{{ sale.id|stringformat:"04d" }} - Mama's Mart{% endblock %}
+
+{% block body %}
+<div class="container-fluid p-4 invoice-view-container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 d-print-none">
+        <a href="{% url 'sales:invoice' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="ti ti-arrow-left me-1"></i> Back to Invoices
+        </a>
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="window.print()">
+                <i class="ti ti-printer me-1"></i> Print Invoice
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 invoice-card mx-auto">
+        <div class="card-body p-4 p-md-5">
+            <!-- Header -->
+            <div class="row align-items-center mb-4 pb-3 border-bottom">
+                <div class="col-sm-6">
+                    <h2 class="fw-bold text-primary mb-1">Mama's Mart</h2>
+                    <p class="text-muted small mb-0">Inventory & Store Management</p>
+                    <p class="text-muted small mb-0">support@mamasmart.com</p>
+                </div>
+                <div class="col-sm-6 text-sm-end mt-3 mt-sm-0">
+                    <h3 class="fw-bold text-dark mb-1">INVOICE</h3>
+                    <p class="mb-1 text-muted">Invoice No: <span class="fw-semibold text-dark">#INV-{{ sale.id|stringformat:"04d" }}</span></p>
+                    <p class="mb-0 text-muted">Date: <span class="fw-semibold text-dark">{{ sale.date|date:"F d, Y" }}</span></p>
+                </div>
+            </div>
+
+            <!-- Meta details -->
+            <div class="row mb-4">
+                <div class="col-sm-6 mb-3 mb-sm-0">
+                    <h6 class="text-muted text-uppercase fw-semibold small mb-2">Billed To:</h6>
+                    <h5 class="fw-bold text-dark mb-1">Customer / Walk-in Buyer</h5>
+                    <p class="text-muted small mb-0">Store Counter Checkout</p>
+                </div>
+                <div class="col-sm-6 text-sm-end">
+                    <h6 class="text-muted text-uppercase fw-semibold small mb-2">Payment Status:</h6>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6 rounded-pill">PAID</span>
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" class="py-3">Item / Product</th>
+                            <th scope="col" class="py-3 text-center">Category</th>
+                            <th scope="col" class="py-3 text-center">Qty</th>
+                            <th scope="col" class="py-3 text-end">Unit Price</th>
+                            <th scope="col" class="py-3 text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-3">
+                                <span class="fw-semibold text-dark">{{ sale.product.name }}</span>
+                                {% if sale.product.barcode %}
+                                <div class="text-muted small">Barcode: {{ sale.product.barcode }}</div>
+                                {% endif %}
+                            </td>
+                            <td class="py-3 text-center">{{ sale.product.category.name|default:"General" }}</td>
+                            <td class="py-3 text-center fw-semibold">{{ sale.quantity }}</td>
+                            <td class="py-3 text-end">&#8358;{{ sale.price|floatformat:2 }}</td>
+                            <td class="py-3 text-end fw-bold text-dark">&#8358;{{ total_amount|floatformat:2 }}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" class="text-end fw-semibold py-2">Subtotal:</td>
+                            <td class="text-end fw-semibold py-2">&#8358;{{ total_amount|floatformat:2 }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="text-end fw-semibold py-2">Tax (0%):</td>
+                            <td class="text-end fw-semibold py-2">&#8358;0.00</td>
+                        </tr>
+                        <tr class="table-primary text-primary">
+                            <td colspan="4" class="text-end fw-bold fs-5 py-3">Total Paid:</td>
+                            <td class="text-end fw-bold fs-5 py-3">&#8358;{{ total_amount|floatformat:2 }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Footer note -->
+            <div class="border-top pt-4 text-center text-muted small">
+                <p class="mb-1">Thank you for your business with <strong>Mama's Mart</strong>!</p>
+                <p class="mb-0">This is a computer-generated invoice receipt.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
