@@ -22068,3 +22068,219 @@ body {
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
     }
 }
+
+
+/* ================================================================
+   MAMA'S MART  –  Cross-platform responsive overrides
+   Mobile-first additions appended to styles.css
+   ================================================================ */
+
+/* ---------- Sidebar & layout ---------- */
+.left-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+    background-color: #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,.08);
+}
+
+.page-wrapper.sidebar-open .left-sidebar {
+    transform: translateX(0);
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(0,0,0,.35);
+}
+
+.page-wrapper.sidebar-open .sidebar-backdrop {
+    display: block;
+}
+
+.body-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+    padding: 0;
+}
+
+/* On desktop restore the side-by-side layout */
+@media (min-width: 992px) {
+    .left-sidebar {
+        position: sticky;
+        transform: none !important;
+        height: 100vh;
+        box-shadow: none;
+        border-right: 1px solid #e9ecef;
+    }
+
+    .page-wrapper.d-flex {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .body-wrapper {
+        overflow-y: auto;
+        height: 100vh;
+    }
+
+    .sidebar-backdrop {
+        display: none !important;
+    }
+
+    /* Mini-sidebar collapse on desktop */
+    [data-sidebartype="mini-sidebar"] .left-sidebar {
+        width: 68px;
+        overflow: visible;
+    }
+    [data-sidebartype="mini-sidebar"] .left-sidebar .brand-logo-text,
+    [data-sidebartype="mini-sidebar"] .left-sidebar span {
+        display: none;
+    }
+    [data-sidebartype="mini-sidebar"] .left-sidebar .sidebar-link i {
+        margin-right: 0 !important;
+        font-size: 1.3rem;
+    }
+}
+
+/* ---------- Header ---------- */
+.shared-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.shared-header form {
+    flex: 1 1 160px;
+    max-width: 400px;
+}
+
+.shared-header input[type="search"] {
+    min-width: 0;
+}
+
+/* ---------- Dashboard stats cards ---------- */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+/* ---------- Tables ---------- */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Product image in table ---------- */
+.product-image {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ---------- Status badges ---------- */
+.status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.status-badge.in-stock {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-badge.out-of-stock {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ---------- Invoice print styles ---------- */
+.invoice-card {
+    max-width: 760px;
+}
+
+@media print {
+    .left-sidebar,
+    .shared-header,
+    .d-print-none { display: none !important; }
+    .body-wrapper { padding: 0 !important; }
+    .invoice-card { box-shadow: none !important; border: none !important; }
+}
+
+/* ---------- Auth / login layout ---------- */
+.auth-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f6fb;
+}
+
+/* ---------- Utility: stack cards on small phones ---------- */
+@media (max-width: 575px) {
+    .col-6 { flex: 0 0 100%; max-width: 100%; }
+    .shared-header form { max-width: 100%; }
+    .modal-dialog { margin: 0.5rem; }
+}
+
+/* ---------- Sidebar nav links ---------- */
+.sidebar-nav .sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: #5A6A85;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: background .15s, color .15s;
+    font-size: .875rem;
+}
+
+.sidebar-nav .sidebar-link:hover,
+.sidebar-nav .sidebar-link.active {
+    color: #5D87FF;
+    background: rgba(93,135,255,.1);
+}
+
+.sidebar-nav .sidebar-link i {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Submenu arrow rotation when open */
+.sidebar-submenu-toggle .submenu-arrow {
+    transition: transform .2s;
+}
+.sidebar-submenu-toggle[aria-expanded="true"] .submenu-arrow {
+    transform: rotate(90deg);
+}
+
+/* Sub-items */
+.sidebar-sub-items .sidebar-link {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: .825rem;
+}
+
+/* ---------- Body wrapper padding correction ---------- */
+.body-wrapper > .container-fluid {
+    padding: 1rem;
+}
+
+@media (min-width: 768px) {
+    .body-wrapper > .container-fluid {
+        padding: 1.5rem;
+    }
+}

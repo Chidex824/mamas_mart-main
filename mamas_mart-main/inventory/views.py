@@ -140,12 +140,13 @@ def supplier(request):
     suppliers = Supplier.objects.all().order_by('name')
     return render(request, 'inventory/supplier.html', {'suppliers': suppliers})
 
+# Invoice has moved to sales/views.py – redirect for backwards compatibility
+from django.shortcuts import redirect as _redirect
+
 def invoice(request, sale_id=None):
-    sale = None
     if sale_id:
-        sale = get_object_or_404(Sale, id=sale_id)
-    purchases = Purchase.objects.select_related('product', 'supplier').all()
-    return render(request, 'inventory/invoice.html', {'purchases': purchases, 'sale': sale})
+        return _redirect('sales:invoice_detail', sale_id=sale_id)
+    return _redirect('sales:invoice')
 
 def transfer_product(request):
     return render(request, 'inventory/transfer_product.html')
