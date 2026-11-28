@@ -85,9 +85,9 @@
                             </td>
                             <td>{{ product.category.name|default:"-" }}</td>
                             <td>&#8358;{{ product.price|floatformat:2 }}</td>
-                            <td>{{ product.quantity|default:product.stock_quantity|default:0 }}</td>
+                            <td>{{ product.stock|default:0 }}</td>
                             <td>
-                                {% if product.quantity > 0 or product.stock_quantity > 0 %}
+                                {% if product.stock > 0 %}
                                 <span class="status-badge in-stock">In Stock</span>
                                 {% else %}
                                 <span class="status-badge out-of-stock">Out of Stock</span>
